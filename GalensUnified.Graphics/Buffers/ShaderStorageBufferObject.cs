@@ -11,7 +11,11 @@ public class ShaderStorageBufferObject<T>(GL gl, BufferUsageARB usage, uint bind
     public const BufferTargetARB TargetARB = BufferTargetARB.ShaderStorageBuffer;
     public BufferUsageARB UsageARB { get; } = usage;
 
+    /// <summary>Use when updating data. Use <see cref="BindBase"/> when using the shader.</summary>
     public void Bind() => gl.BindBuffer(TargetARB, Handle);
+
+    /// <summary>Use before using the data in a shader. (Draw, Dispatch, ect.)</summary>
+    public void BindBase() => gl.BindBufferBase(BufferTargetARB.ShaderStorageBuffer, BindingIndex, Handle);
 
     public void SetSubData(ReadOnlySpan<T> data, int startIndex = 0, bool autoBind = false)
     {
